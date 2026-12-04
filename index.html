@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans:wght@400;500&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F6F1E7;--card:#FFFCF5;--ink:#1E1C18;--ink2:#6E675C;--ink3:#A39A8A;--seal:#B8432F;--seal-t:#F4E2DC;--jade:#2F7D62;--jade-t:#E1EEE7;--amber:#C7822B;--amber-t:#F6E8D3;--line:#E4DCCB;--hz:'Noto Serif TC','Songti TC','PMingLiU',serif;--ui:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;--py:'Noto Sans','Segoe UI',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--paper:#F6F1E7;--card:#FFFCF5;--ink:#1E1C18;--ink2:#6E675C;--ink3:#A39A8A;--seal:#B8432F;--seal-t:#F4E2DC;--jade:#2F7D62;--jade-t:#E1EEE7;--amber:#C7822B;--amber-t:#F6E8D3;--line:#E4DCCB;--hz:'Noto Serif TC','Songti TC','PMingLiU',serif;--ui:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;--py:'Noto Sans','Segoe UI',system-ui,sans-serif;--spring:cubic-bezier(.22,1.25,.36,1);--out:cubic-bezier(.2,.8,.2,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--paper)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -97,8 +97,8 @@ button:focus-visible,label:focus-within{outline:2px solid var(--seal);outline-of
 .face{inset:0;justify-content:stretch;align-items:stretch;padding:0;overflow:hidden}
 .ctop{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;padding:28px 22px 16px}
 .crev{border-top:1px dashed var(--line);margin:0 20px;padding:14px 2px 20px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;flex:1 1 0}
-.crev>*{filter:blur(8px);transition:filter .12s}
-.card.shown .crev>*{filter:none}
+.crev>*{filter:blur(8px);opacity:.55;transition:filter .38s var(--out),opacity .38s var(--out)}
+.card.shown .crev>*{filter:none;opacity:1}
 .crev .py{margin-top:0;font-size:20px}
 .crev .mean{font-size:clamp(22px,6.4vw,28px);text-align:center}
 .note{margin-top:8px;width:100%;box-sizing:border-box;text-align:left;font-size:15px;line-height:1.55;background:var(--amber-t);color:#5C4520;border-radius:10px;padding:9px 12px;white-space:pre-line}
@@ -133,7 +133,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--seal);outline-of
 .mtop{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin:16px 0 12px;font-variant-numeric:tabular-nums}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .mcol{display:flex;flex-direction:column;gap:10px}
-.tile{min-height:66px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;font:500 15px/1.3 var(--ui);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .3s,transform .3s,background .15s}
+.tile{min-height:66px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;font:500 15px/1.3 var(--ui);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .3s var(--out),transform .3s var(--spring),background .2s,border-color .2s}
 .mhz{font-family:var(--hz);font-size:26px;font-weight:500;line-height:1.2}
 .mpy{font-family:var(--py);font-size:12px;color:var(--ink2)}
 .tile.sel{border-color:var(--seal);background:var(--seal-t)}
@@ -168,6 +168,56 @@ button:focus-visible,label:focus-within{outline:2px solid var(--seal);outline-of
 .hlang{position:absolute;left:-4px;top:2px;min-width:44px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:600 14px var(--ui);color:var(--ink2);cursor:pointer}
 .hsync.sync-on svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:20px 0 10px}
+.ghead h3{font-size:15px;font-weight:600;margin:0;line-height:1.3}
+.gsub{font-size:12px;color:var(--ink2);margin-top:2px}
+.gall{border:0;background:none;color:var(--seal);font:500 13px var(--ui);padding:6px 0;cursor:pointer;white-space:nowrap;flex:none}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chip{position:relative;height:58px;border:1px solid var(--line);background:var(--card);border-radius:14px;font:600 18px var(--ui);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0 0 6px;overflow:hidden;transition:background .25s var(--out),color .25s,border-color .25s,transform .2s var(--spring),box-shadow .25s}
+.chip .cp{position:absolute;left:9px;right:9px;bottom:8px;height:3px;border-radius:2px;background:var(--line);overflow:hidden;transition:background .25s}
+.chip .cp i{display:block;height:100%;background:var(--jade);border-radius:2px;transition:background .25s}
+.chip.on{background:var(--seal);border-color:var(--seal);color:#FFF6EC;box-shadow:0 3px 10px rgba(184,67,47,.25)}
+.chip.on .cp{background:rgba(255,246,236,.32)}.chip.on .cp i{background:#FFF6EC}
+.chip .cd{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.more{display:block;width:100%;border:0;background:none;color:var(--seal);font:500 14px var(--ui);padding:12px 0 0;cursor:pointer}
+.tag.new{background:#F6E3B4;color:#7A5410}
+/* ---- chuyển động ---- */
+.btn,.opt,.deckcard,.round,.seg button,.gall,.more{transition:transform .2s var(--spring),background .22s,border-color .22s,color .22s,box-shadow .22s}
+.btn:active:not(:disabled),.opt:active:not(:disabled),.deckcard:active,.chip:active,.tile:active{transform:scale(.96)}
+.round:active:not(:disabled){transform:scale(.9)}
+.deckrow{transition:background .2s}.deckrow:active{background:rgba(228,220,203,.35)}
+.vin>*{animation:vin .42s var(--out) both}
+.vin>*:nth-child(2){animation-delay:.03s}.vin>*:nth-child(3){animation-delay:.06s}.vin>*:nth-child(4){animation-delay:.09s}.vin>*:nth-child(5){animation-delay:.12s}.vin>*:nth-child(6){animation-delay:.15s}.vin>*:nth-child(7){animation-delay:.18s}.vin>*:nth-child(n+8){animation-delay:.21s}
+.vin .bar>i,.vin .cp>i,.vin .hb>i{animation:grow .9s var(--out) .15s both;transform-origin:left center}
+@keyframes vin{from{opacity:0;transform:translateY(12px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.rowin{animation:vin .32s var(--out) both}
+#session.in{animation:sin .36s var(--out)}
+#session.out{animation:sout .22s ease-in forwards;pointer-events:none}
+@keyframes sin{from{opacity:0;transform:translateY(28px) scale(.985)}}
+@keyframes sout{to{opacity:0;transform:translateY(18px)}}
+#sheet:not([hidden]){animation:fade .22s ease}
+#sheet:not([hidden]) .sheetin{animation:up .36s var(--out)}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+.card{will-change:transform}
+.card.enter{animation:cardin .42s var(--spring)}
+@keyframes cardin{from{transform:translateY(18px) scale(.93);opacity:.3}}
+.peek{animation:peekin .45s var(--out) both}
+@keyframes peekin{from{opacity:0}}
+.stamp{transition:opacity .15s}
+.qin .qcard,.qin .qtimer{animation:vin .34s var(--out) both}
+.qin .opt{animation:vin .34s var(--out) both}
+.opt.right{animation:okpop .45s var(--spring)}
+.opt.wrong{animation:shake .32s}
+.fb{animation:vin .32s var(--out) both}
+.tile.ok{animation:okpop .3s var(--spring)}
+@keyframes okpop{40%{transform:scale(1.04)}}
+.sum>*{animation:vin .45s var(--out) both}.sum>*:nth-child(2){animation-delay:.15s}.sum>*:nth-child(3){animation-delay:.22s}.sum>*:nth-child(4){animation-delay:.29s}.sum>*:nth-child(5){animation-delay:.36s}
+.sum>.sumseal{animation:stamp .6s var(--spring) .05s both}
+@keyframes stamp{from{transform:rotate(-28deg) scale(2.2);opacity:0}}
+#mbar{transition:width .12s linear,background .3s}
+.sprog i{transition:width .45s var(--out)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
@@ -198,7 +248,7 @@ const KEY='duyanh-hoc-tu-v1',LKEY='duyanh-hoc-tu-lang';
 // Link cầu nối Google Sheet (Apps Script, đuôi /exec).
 const GS_URL='https://script.google.com/macros/s/AKfycbxjTZbd66Dj6jltp0A8XKN8OSgrxhChYHmdiBH3S-f5fOp2uuLDW2oBwF_nnzw814Gn/exec';
 const INT=[0,1,3,7,14,30];
-const QTIME=10000,REVEAL_MS=3000,SLOTS=5,MIX_MAX=20,MATCH_SEC=10000,MIN_PAIRS=3;
+const QTIME=10000,REVEAL_MS=3000,SLOTS=5,MIX_MAX=20,MATCH_SEC=10000,MIN_PAIRS=3,SUP_SHOW=5,NEW_MS=14*86400000;
 const SEED={name:'NHÓM 3 - PHƯƠNG HƯỚNG KHÔNG GIAN GIẢI TRÍ',words:[['地方','Địa phương'],['北部','Bắc bộ'],['南部','Nam bộ'],['中埔','Trung bộ'],['電影院','Rạp chiếu phim'],['大樓','Nhà cao tầng'],['游泳池','Hồ bơi']]};
 const CJK=/[\u3400-\u9fff\uf900-\ufaff]/;
 
@@ -208,7 +258,7 @@ zh:{tabLearn:'學習',tabProg:'進度',lang:'語言',exit:'離開',
  dueSome:'今天有 <b>{n} 個詞</b>需要複習。',dueNone:'今天沒有需要複習的詞。',streak:'已連續學習 {n} 天。',streak0:'今天學一輪，開始累積連續天數。',reviewBtn:'複習 {n} 個到期的詞',
  mode:'學習方式',mCard:'翻卡',mQuiz:'選擇題',mMatch:'配對',chooseDecks:'選擇詞組',deckMeta:'{n} 個詞，已記住 {p}%',rand:'隨機選',selAll:'全選',selNone:'全部取消',
  noDecks:'還沒有詞組。請先在 Google 試算表新增，再按上方的同步鍵。',start:'開始學 {n} 個詞',startNone:'請至少選一個詞組',
- hintMixMax:'混合 {d} 個詞組（共 {n} 個詞）：每輪最多 {m} 個詞，下一輪優先出還沒練到的詞。',hintMixAll:'混合 {d} 個詞組，全部 {n} 個詞。',hintSingle:'學完整個詞組。',randToast:'已隨機選了 {n} 個詞組',
+ hintMixMax:'混合 {d} 個詞組（共 {n} 個詞）：每輪 {m} 個詞，平均分給各詞組，優先出到期、新的和最久沒練的詞。',hintMixAll:'混合 {d} 個詞組，全部 {n} 個詞。',hintSingle:'學完整個詞組。',randToast:'已隨機選了 {n} 個詞組',
  statWords:'個詞',statMem:'個詞已記住',statStreak:'連續天數',levels:'記憶程度',levelNames:['未學','新學／剛忘記','1 天後複習','3 天後複習','7 天後複習','14 天後複習','已熟記'],
  hard:'常忘的詞',wrongN:'錯 {n} 次',hardBtn:'用選擇題複習這些詞',hardNone:'還沒有錯兩次以上的詞。',decksH:'各詞組',deckCard:'{n} 個詞，已記住 {k}/{n}',deckDue:'，{d} 個到期',
  back:'‹ 進度',deckInfo:'{n} 個詞，已記住 {k} 個。',studyDeck:'學這個詞組',deckNote:'點詞可以聽發音。要修改詞，請在 Google 試算表修改再同步。拼音由 app 自動產生，若有錯，可在試算表加「Pinyin」欄，只填寫錯的那個詞。五個綠點代表記憶程度。想加記憶提示，可在試算表加「Ghi chú」欄。',
@@ -221,12 +271,12 @@ zh:{tabLearn:'學習',tabProg:'進度',lang:'語言',exit:'離開',
  doneTitle:'完成一輪',doneFirst:'{f}/{t} 個詞第一次就答對',doneFirstM:'{f}/{t} 個詞第一次就配對成功',doneRedo:'，{n} 個詞要再練',doneTime:'。用時 {t}。',tricky:'難詞',again:'再練這 {n} 個詞',home:'回首頁',
  tReview:'今日複習',tMix:'混合 {n} 個詞組',tHard:'常忘的詞',tRedo:'再練不會的詞',
  noWords:'沒有可以學的詞',needTwo:'至少要有 2 個詞才能做選擇題',synced:'已同步 {n} 個詞組',sheetEmpty:'Google 試算表裡還沒有詞組',
- errClaude:'Claude 預覽版無法連線，放上 GitHub 後就能同步。',errNet:'連不上 Google 試算表，請檢查網路。',errGen:'同步失敗：{e}',noSpeech:'這個瀏覽器不支援朗讀',storeFail:'這台裝置無法儲存資料'},
+ errClaude:'Claude 預覽版無法連線，放上 GitHub 後就能同步。',errNet:'連不上 Google 試算表，請檢查網路。',errGen:'同步失敗：{e}',noSpeech:'這個瀏覽器不支援朗讀',storeFail:'這台裝置無法儲存資料',bookName:'當代中文課程 {b}',supName:'補充詞彙',grpAll:'全選本組',grpNone:'取消本組',grpBook:'{n} 課，已記住 {p}%',grpList:'{n} 個詞組，已記住 {p}%',more:'再顯示 {n} 個詞組',less:'收起',newTag:'新'},
 en:{tabLearn:'Learn',tabProg:'Progress',lang:'Language',exit:'Exit',
  dueSome:'<b>{n} words</b> are due for review today.',dueNone:'No words are due for review today.',streak:'You\u2019ve studied {n} days in a row.',streak0:'Finish one round today to start a streak.',reviewBtn:'Review {n} due words',
  mode:'Mode',mCard:'Flashcards',mQuiz:'Quiz',mMatch:'Match',chooseDecks:'Choose decks',deckMeta:'{n} words, {p}% learned',rand:'Random pick',selAll:'Select all',selNone:'Clear all',
  noDecks:'No decks yet. Add one to the Google Sheet, then tap sync at the top.',start:'Start {n} words',startNone:'Pick at least one deck',
- hintMixMax:'Mixing {d} decks ({n} words): up to {m} words per round; the next round favors words not yet covered.',hintMixAll:'Mixing {d} decks, all {n} words.',hintSingle:'Every word in the deck.',randToast:'Randomly picked {n} decks',
+ hintMixMax:'Mixing {d} decks ({n} words): {m} words per round, split evenly across decks; due, new and least-recently practiced words come first.',hintMixAll:'Mixing {d} decks, all {n} words.',hintSingle:'Every word in the deck.',randToast:'Randomly picked {n} decks',
  statWords:'words in decks',statMem:'words remembered',statStreak:'day streak',levels:'Memory level',levelNames:['Not started','New / just forgot','Review in 1 day','Review in 3 days','Review in 7 days','Review in 14 days','Mastered'],
  hard:'Often forgotten',wrongN:'wrong {n}\u00d7',hardBtn:'Review these with a quiz',hardNone:'No word has been missed twice yet.',decksH:'Decks',deckCard:'{n} words, {k}/{n} learned',deckDue:', {d} due',
  back:'\u2039 Progress',deckInfo:'{n} words, {k} learned.',studyDeck:'Study this deck',deckNote:'Tap a word to hear it. To change a word, edit the Google Sheet, then sync. Pinyin is generated automatically; if one is wrong, add a \u201cPinyin\u201d column to the Sheet and fill in just that word. The five green dots show how well you remember it. To add memory tips, add a \u201cGhi chú\u201d column.',
@@ -239,12 +289,12 @@ en:{tabLearn:'Learn',tabProg:'Progress',lang:'Language',exit:'Exit',
  doneTitle:'Round complete',doneFirst:'{f}/{t} right on the first try',doneFirstM:'{f}/{t} matched on the first try',doneRedo:', {n} to relearn',doneTime:'. Time {t}.',tricky:'Tricky',again:'Relearn these {n} words',home:'Back to home',
  tReview:'Today\u2019s review',tMix:'{n} decks mixed',tHard:'Often forgotten',tRedo:'Relearn missed words',
  noWords:'No words to study',needTwo:'You need at least 2 words for a quiz',synced:'Synced {n} decks',sheetEmpty:'The Google Sheet has no decks yet',
- errClaude:'The Claude preview can\u2019t connect out. Sync works once the app is on GitHub.',errNet:'Couldn\u2019t reach the Google Sheet. Check your connection.',errGen:'Sync failed: {e}',noSpeech:'This browser can\u2019t read aloud',storeFail:'This device can\u2019t save data'},
+ errClaude:'The Claude preview can\u2019t connect out. Sync works once the app is on GitHub.',errNet:'Couldn\u2019t reach the Google Sheet. Check your connection.',errGen:'Sync failed: {e}',noSpeech:'This browser can\u2019t read aloud',storeFail:'This device can\u2019t save data',bookName:'Contemporary Chinese {b}',supName:'Extra vocabulary',grpAll:'Select group',grpNone:'Clear group',grpBook:'{n} lessons, {p}% learned',grpList:'{n} decks, {p}% learned',more:'Show {n} more decks',less:'Show less',newTag:'New'},
 vi:{tabLearn:'Học',tabProg:'Tiến độ',lang:'Ngôn ngữ',exit:'Thoát',
  dueSome:'Hôm nay có <b>{n} từ</b> đến hạn ôn.',dueNone:'Hôm nay không có từ nào đến hạn ôn.',streak:'Bạn đã học {n} ngày liên tiếp.',streak0:'Học một lượt hôm nay để bắt đầu chuỗi ngày học.',reviewBtn:'Ôn {n} từ đến hạn',
  mode:'Cách học',mCard:'Thẻ lật',mQuiz:'Trắc nghiệm',mMatch:'Nối từ',chooseDecks:'Chọn bộ để học',deckMeta:'{n} từ, đã thuộc {p}%',rand:'Chọn ngẫu nhiên',selAll:'Chọn tất cả',selNone:'Bỏ chọn hết',
  noDecks:'Chưa có bộ từ nào. Thêm bộ từ vào Google Sheet rồi bấm nút đồng bộ ở góc trên.',start:'Bắt đầu học {n} từ',startNone:'Chọn ít nhất một bộ để bắt đầu',
- hintMixMax:'Trộn {d} bộ ({n} từ): mỗi lượt tối đa {m} từ, lượt sau ưu tiên các từ chưa học để ôn đều.',hintMixAll:'Trộn {d} bộ, học hết {n} từ.',hintSingle:'Học hết các từ trong bộ.',randToast:'Đã chọn ngẫu nhiên {n} bộ',
+ hintMixMax:'Trộn {d} bộ ({n} từ): mỗi lượt {m} từ, chia đều cho các bộ; ưu tiên từ đến hạn ôn, từ mới, rồi từ lâu chưa gặp.',hintMixAll:'Trộn {d} bộ, học hết {n} từ.',hintSingle:'Học hết các từ trong bộ.',randToast:'Đã chọn ngẫu nhiên {n} bộ',
  statWords:'từ trong các bộ',statMem:'từ đang nhớ',statStreak:'ngày học liên tiếp',levels:'Từ theo mức ghi nhớ',levelNames:['Chưa học','Mới học, vừa quên','Ôn sau 1 ngày','Ôn sau 3 ngày','Ôn sau 7 ngày','Ôn sau 14 ngày','Thuộc chắc'],
  hard:'Từ hay quên',wrongN:'sai {n} lần',hardBtn:'Ôn các từ này bằng trắc nghiệm',hardNone:'Chưa có từ nào sai từ 2 lần trở lên.',decksH:'Từng bộ từ',deckCard:'{n} từ, đã thuộc {k}/{n}',deckDue:', {d} từ đến hạn ôn',
  back:'‹ Tiến độ',deckInfo:'{n} từ, đã thuộc {k}.',studyDeck:'Học bộ này',deckNote:'Chạm vào từ để nghe. Muốn sửa từ, sửa trong Google Sheet rồi bấm đồng bộ. Pinyin do web tự tạo; nếu từ nào bị sai, thêm cột “Pinyin” vào Sheet và gõ đúng cho riêng từ đó. Năm chấm xanh là mức ghi nhớ của từ. Muốn thêm mẹo nhớ, thêm cột “Ghi chú” vào Sheet.',
@@ -257,7 +307,7 @@ vi:{tabLearn:'Học',tabProg:'Tiến độ',lang:'Ngôn ngữ',exit:'Thoát',
  doneTitle:'Xong lượt học',doneFirst:'{f}/{t} từ đúng ngay lần đầu',doneFirstM:'{f}/{t} từ nối đúng ngay',doneRedo:', {n} từ cần học lại',doneTime:'. Thời gian {t}.',tricky:'Từ khó',again:'Học lại {n} từ này',home:'Về trang chính',
  tReview:'Ôn hôm nay',tMix:'Trộn {n} bộ',tHard:'Từ hay quên',tRedo:'Học lại từ chưa thuộc',
  noWords:'Không có từ nào để học',needTwo:'Cần ít nhất 2 từ để làm trắc nghiệm',synced:'Đã đồng bộ {n} bộ từ',sheetEmpty:'Google Sheet chưa có bộ từ nào',
- errClaude:'Bản xem thử trên Claude không kết nối được ra ngoài. Đồng bộ sẽ chạy khi web nằm trên GitHub.',errNet:'Không kết nối được Google Sheet. Kiểm tra mạng hoặc link cầu nối.',errGen:'Đồng bộ lỗi: {e}',noSpeech:'Trình duyệt này không hỗ trợ đọc thành tiếng',storeFail:'Không lưu được dữ liệu trên máy này'}};
+ errClaude:'Bản xem thử trên Claude không kết nối được ra ngoài. Đồng bộ sẽ chạy khi web nằm trên GitHub.',errNet:'Không kết nối được Google Sheet. Kiểm tra mạng hoặc link cầu nối.',errGen:'Đồng bộ lỗi: {e}',noSpeech:'Trình duyệt này không hỗ trợ đọc thành tiếng',storeFail:'Không lưu được dữ liệu trên máy này',bookName:'Giáo trình Đương Đại {b}',supName:'Từ ngữ bổ trợ',grpAll:'Chọn cả nhóm',grpNone:'Bỏ chọn nhóm',grpBook:'{n} bài, đã thuộc {p}%',grpList:'{n} bộ, đã thuộc {p}%',more:'Xem thêm {n} bộ',less:'Thu gọn',newTag:'Mới'}};
 const LANGS=[['zh','繁','繁體中文','zh-Hant'],['en','EN','English','en'],['vi','VI','Tiếng Việt','vi']];
 let lang='zh';try{const l=localStorage.getItem(LKEY);if(I18N[l])lang=l}catch(e){}
 function t(k,v){let s=(I18N[lang]&&I18N[lang][k]!==undefined)?I18N[lang][k]:I18N.vi[k];if(typeof s!=='string')return s;if(v)for(const[a,b]of Object.entries(v))s=s.split('{'+a+'}').join(b);return s}
@@ -332,16 +382,32 @@ function pickSession(words,size){
   const sorted=shuffle(words).sort((a,b)=>{const ra=rank(a),rb=rank(b);if(ra!==rb)return ra-rb;return ra===2?S.prog[a.h].due-S.prog[b.h].due:0});
   return shuffle(size?sorted.slice(0,size):sorted);
 }
-/* 1 bộ: học hết. Nhiều bộ: tối đa 20 từ, nhớ các từ đã ra để lượt sau xoay sang từ còn lại */
+/* 1 bộ: học hết. Nhiều bộ: 20 suất chia ĐỀU cho các bộ (bộ nhỏ không đủ thì nhường phần dư cho bộ khác);
+   trong từng bộ ưu tiên: đến hạn ôn → từ mới → từ lâu chưa luyện nhất (xoay vòng tự nhiên qua các lượt) */
+function mixQuotas(sizes,total){
+  const q=sizes.map(()=>0);let left=total;
+  while(left>0){
+    const open=sizes.map((_,i)=>i).filter(i=>q[i]<sizes[i]);if(!open.length)break;
+    const share=Math.floor(left/open.length);
+    if(share>0){for(const i of open){const add=Math.min(share,sizes[i]-q[i]);q[i]+=add;left-=add}}
+    else for(const i of shuffle(open).slice(0,left)){q[i]++;left--}
+  }
+  return q;
+}
 function pickStart(sel){
   const pool=poolFrom(sel);
   if(sel.length<=1||pool.length<=MIX_MAX)return pickSession(pool,0);
-  S.ui.rot=S.ui.rot||{};const key=[...sel].sort().join('|');const inPool=new Set(pool.map(w=>w.h));
-  let done=new Set((S.ui.rot[key]||[]).filter(h=>inPool.has(h)));
-  let pick=pickSession(pool.filter(w=>!done.has(w.h)),MIX_MAX);
-  if(pick.length<MIX_MAX){const got=new Set(pick.map(w=>w.h));const extra=pickSession(pool.filter(w=>!got.has(w.h)),MIX_MAX-pick.length);done=new Set(extra.map(w=>w.h));pick=shuffle([...pick,...extra])}
-  else pick.forEach(w=>done.add(w.h));
-  S.ui.rot[key]=[...done];save();return pick;
+  const seen=new Set();
+  const lists=shuffle(sel).map(k=>S.decks[k]).filter(Boolean).map(d=>d.words.filter(w=>!seen.has(w.h)&&seen.add(w.h))).filter(a=>a.length);
+  const q=mixQuotas(lists.map(a=>a.length),MIX_MAX);const td=today();
+  const tier=w=>{const p=S.prog[w.h];return !p?1:p.due<=td?0:2};
+  const out=[];
+  lists.forEach((a,i)=>{
+    const r=a.map(w=>({w,t:tier(w),last:(S.prog[w.h]&&S.prog[w.h].t)||0,j:Math.random()}));
+    r.sort((x,y)=>x.t-y.t||(x.t===2?x.last-y.last:0)||x.j-y.j);
+    out.push(...r.slice(0,q[i]).map(x=>x.w));
+  });
+  return shuffle(out);
 }
 function markDay(){const td=today();if(!S.days.includes(td)){S.days.push(td);S.days.sort((a,b)=>a-b);if(S.days.length>400)S.days=S.days.slice(-400)}}
 function streak(){const set=new Set(S.days);let d=today();if(!set.has(d))d--;let n=0;while(set.has(d)){n++;d--}return n}
@@ -410,14 +476,15 @@ async function syncAll(){
     const j=await gsGet({action:'read',skip:'[]'});
     const names=new Set(j.sheets.map(s=>s.name));
     for(const d of Object.values(S.decks))if(d.src==='gs'&&!names.has(d.sheet))delete S.decks[d.key];
-    let n=0;
-    for(const sh of j.sheets){
-      if(!sh.values)continue;
+    let n=0;const firstRun=!S.ui.first||!S.gs.last;S.ui.first=S.ui.first||{};
+    j.sheets.forEach((sh,ord)=>{
+      if(!sh.values)return;
       for(const d of Object.values(S.decks))if(d.src==='gs'&&d.sheet===sh.name)delete S.decks[d.key];
-      const r=parseRows(sh.values);if(!r.words.length)continue;
+      const r=parseRows(sh.values);if(!r.words.length)return;
       const name=(r.title||sh.name).trim();const key=deckKey(name);
-      S.decks[key]={key,name,sheet:sh.name,src:'gs',words:r.words,updated:Date.now()};n++;
-    }
+      if(!(key in S.ui.first))S.ui.first[key]=firstRun?0:Date.now();
+      S.decks[key]={key,name,sheet:sh.name,src:'gs',ord,words:r.words,updated:Date.now()};n++;
+    });
     if(Object.values(S.decks).some(d=>d.src==='gs'))for(const d of Object.values(S.decks))if(d.src!=='gs')delete S.decks[d.key];
     S.ui.sel=S.ui.sel.filter(k=>S.decks[k]);if(!S.ui.sel.length&&Object.keys(S.decks).length)S.ui.sel=[Object.keys(S.decks)[0]];
     S.gs.last=Date.now();save();
@@ -428,7 +495,7 @@ async function syncAll(){
 function setSyncUI(on){const b=$('#hdr-sync');if(b)b.classList.toggle('sync-on',on);if(on){const ls=$('#lastsync');if(ls)ls.textContent=t('syncing')}}
 
 /* ---------- views ---------- */
-let tab='learn',deckOpen=null;
+let tab='learn',deckOpen=null,animView=true;
 function render(){
   document.documentElement.lang=LANGS.find(l=>l[0]===lang)[3];
   $('#hdr-lang').textContent=LANGS.find(l=>l[0]===lang)[1];
@@ -437,22 +504,66 @@ function render(){
   document.querySelectorAll('.tabbar button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#hdr-sync').hidden=!S.gs.url;
   $('#lastsync').textContent=!S.gs.url?t('notLinked'):S.gs.last?t('lastSync',{t:fmtDate(S.gs.last)}):t('neverSynced');
-  $('#main').innerHTML=tab==='learn'?vLearn():(deckOpen&&S.decks[deckOpen]?vDeck(S.decks[deckOpen]):vProg());
+  const m=$('#main');m.innerHTML=tab==='learn'?vLearn():(deckOpen&&S.decks[deckOpen]?vDeck(S.decks[deckOpen]):vProg());
+  m.classList.remove('vin');if(animView){void m.offsetWidth;m.classList.add('vin');animView=false}
 }
 function seg(act,cur,opts){return`<div class="seg" role="group">${opts.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${String(cur)===String(k)}">${l}</button>`).join('')}</div>`}
+/* nhóm bộ từ: sheet tên "Bài N" → Giáo trình Đương Đại 1; "ĐĐ2 - Bài N" → Đương Đại 2; còn lại → Từ ngữ bổ trợ */
+function lessonOf(d){
+  const s=strip(d.sheet||'').toLowerCase().trim();
+  const m=s.match(/^(?:(?:dd|duong dai)\s*(\d+)\s*[-–—·:.]*\s*)?bai\s*(\d+)(?!\d)/);
+  return m?{book:+(m[1]||1),n:+m[2]}:null;
+}
+function isNewDeck(d){const f=(S.ui.first||{})[d.key]||0;return !!f&&Date.now()-f<NEW_MS&&!d.words.some(w=>S.prog[w.h])}
+let supOpen=false,supAnim=false;
+function groups(){
+  const books={},sup=[];
+  for(const d of Object.values(S.decks)){const L=lessonOf(d);if(L)(books[L.book]=books[L.book]||[]).push({d,n:L.n});else sup.push(d)}
+  const out=Object.keys(books).map(Number).sort((a,b)=>a-b).map(b=>({id:'b'+b,kind:'book',title:t('bookName',{b}),items:books[b].sort((x,y)=>x.n-y.n)}));
+  const fst=d=>(S.ui.first||{})[d.key]||0;
+  sup.sort((a,b)=>(isNewDeck(b)-isNewDeck(a))||(isNewDeck(a)&&isNewDeck(b)?fst(b)-fst(a):0)||((a.ord??1e4)-(b.ord??1e4)));
+  if(sup.length)out.push({id:'sup',kind:'list',title:t('supName'),items:sup.map(d=>({d,isNew:isNewDeck(d)}))});
+  return out;
+}
+function groupPct(g){let n=0,k=0;for(const{d}of g.items){const s=deckStats(d);n+=s.n;k+=s.known}return n?Math.round(k/n*100):0}
+function chip(d,n,act){const s=deckStats(d);const on=act==='selc'&&S.ui.sel.includes(d.key);
+  return`<button class="chip ${on?'on':''}" data-act="${act}" data-k="${esc(d.key)}" ${act==='selc'?`aria-pressed="${on}"`:''} aria-label="${esc(d.name)}, ${esc(t('deckMeta',{n:s.n,p:s.pct}))}">${n}${s.due?'<span class="cd"></span>':''}<span class="cp"><i style="width:${s.pct}%"></i></span></button>`}
+function gHead(g,withAll){const all=g.items.every(x=>S.ui.sel.includes(x.d.key));
+  return`<div class="ghead"><div class="grow"><h3>${esc(g.title)}</h3><div class="gsub">${t(g.kind==='book'?'grpBook':'grpList',{n:g.items.length,p:groupPct(g)})}</div></div>${withAll?`<button class="gall" data-act="selg" data-g="${g.id}">${all?t('grpNone'):t('grpAll')}</button>`:''}</div>`}
+function vGroupLearn(g){
+  if(g.kind==='book')return gHead(g,true)+`<div class="chips">${g.items.map(({d,n})=>chip(d,n,'selc')).join('')}</div>`;
+  const vis=supOpen?g.items:g.items.slice(0,SUP_SHOW);const hid=g.items.length-vis.length;
+  const rows=vis.map(({d,isNew},i)=>{const s=deckStats(d);return`<label class="deckrow ${supAnim&&i>=SUP_SHOW?'rowin':''}"><input type="checkbox" data-act="sel" data-k="${esc(d.key)}" ${S.ui.sel.includes(d.key)?'checked':''}><div class="grow"><div class="dname">${esc(d.name)}${isNew?` <span class="tag new">${t('newTag')}</span>`:''}</div><div class="small muted">${t('deckMeta',{n:s.n,p:s.pct})}${s.due?t('deckDue',{d:s.due}):''}</div><div class="bar"><i style="width:${s.pct}%"></i></div></div></label>`}).join('');
+  const more=g.items.length>SUP_SHOW?`<button class="more" data-act="more">${supOpen?t('less'):t('more',{n:hid})}</button>`:'';
+  return gHead(g,true)+`<div class="panel tight">${rows}</div>${more}`;
+}
+function startInfo(){
+  const n=poolFrom(S.ui.sel).length,d=S.ui.sel.length,mix=d>1,take=mix?Math.min(n,MIX_MAX):n;
+  return{n,label:n?t('start',{n:take}):t('startNone'),hint:!n?'':mix?(n>MIX_MAX?t('hintMixMax',{d,n,m:MIX_MAX}):t('hintMixAll',{d,n})):t('hintSingle')};
+}
+/* đổi lựa chọn tại chỗ, không vẽ lại cả trang → mượt, không giật */
+function updSel(){
+  const sel=new Set(S.ui.sel);
+  document.querySelectorAll('[data-act="sel"]').forEach(el=>{el.checked=sel.has(el.dataset.k)});
+  document.querySelectorAll('[data-act="selc"]').forEach(el=>{const on=sel.has(el.dataset.k);el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)});
+  const gs=groups();document.querySelectorAll('[data-act="selg"]').forEach(el=>{const g=gs.find(x=>x.id===el.dataset.g);if(g)el.textContent=g.items.every(x=>sel.has(x.d.key))?t('grpNone'):t('grpAll')});
+  const f=startInfo();const b=$('#startbtn');if(b){b.disabled=!f.n;b.textContent=f.label}
+  const h=$('#mixhint');if(h)h.textContent=f.hint;
+  const a=$('#selallbtn');if(a)a.textContent=S.ui.sel.length===Object.keys(S.decks).length?t('selNone'):t('selAll');
+}
 function vLearn(){
   const decks=Object.values(S.decks);const due=dueWords().length;const st=streak();
-  S.ui.sel=S.ui.sel.filter(k=>S.decks[k]);
-  const n=poolFrom(S.ui.sel).length;const mix=S.ui.sel.length>1;const take=mix?Math.min(n,MIX_MAX):n;const d=S.ui.sel.length;
+  S.ui.sel=S.ui.sel.filter(k=>S.decks[k]);const f=startInfo();
   const top=`<section class="panel today"><div class="today-txt">${due?t('dueSome',{n:due}):t('dueNone')}</div><div class="small muted">${st?t('streak',{n:st}):t('streak0')}</div>${due?`<button class="btn primary block" data-act="start-due">${t('reviewBtn',{n:due})}</button>`:''}</section>`;
-  return`${top}
+  const html=`${top}
   <h2>${t('mode')}</h2>${seg('mode',S.set.mode,[['card',t('mCard')],['quiz',t('mQuiz')],['match',t('mMatch')]])}
   <h2>${t('chooseDecks')}</h2>
-  ${decks.length?`<div class="panel tight">${decks.map(dk=>{const s=deckStats(dk);return`<label class="deckrow"><input type="checkbox" data-act="sel" data-k="${esc(dk.key)}" ${S.ui.sel.includes(dk.key)?'checked':''}><div class="grow"><div class="dname">${esc(dk.name)}</div><div class="small muted">${t('deckMeta',{n:s.n,p:s.pct})}</div><div class="bar"><i style="width:${s.pct}%"></i></div></div></label>`}).join('')}</div>
-  <div class="rowbtns"><button class="btn" data-act="rand">${t('rand')}</button><button class="btn" data-act="selall">${S.ui.sel.length===decks.length?t('selNone'):t('selAll')}</button></div>`
+  ${decks.length?`${groups().map(vGroupLearn).join('')}
+  <div class="rowbtns"><button class="btn" data-act="rand">${t('rand')}</button><button class="btn" id="selallbtn" data-act="selall">${S.ui.sel.length===decks.length?t('selNone'):t('selAll')}</button></div>`
   :`<div class="panel empty">${t('noDecks')}</div>`}
-  <button class="btn primary block go" data-act="start" ${n?'':'disabled'}>${n?t('start',{n:take}):t('startNone')}</button>
-  <p class="hint">${!n?'':mix?(n>MIX_MAX?t('hintMixMax',{d,n,m:MIX_MAX}):t('hintMixAll',{d,n})):t('hintSingle')}</p>`;
+  <button class="btn primary block go" id="startbtn" data-act="start" ${f.n?'':'disabled'}>${f.label}</button>
+  <p class="hint" id="mixhint">${f.hint}</p>`;
+  supAnim=false;return html;
 }
 function vProg(){
   const ix=idx();const all=Object.keys(ix);const c=[0,0,0,0,0,0];let fresh=0;
@@ -464,7 +575,7 @@ function vProg(){
   return`<div class="stats"><div><b>${all.length}</b><span>${t('statWords')}</span></div><div><b>${c.slice(1).reduce((a,b)=>a+b,0)}</b><span>${t('statMem')}</span></div><div><b>${streak()}</b><span>${t('statStreak')}</span></div></div>
   <h2>${t('levels')}</h2><div class="panel">${rows.map(([l,n,col],i)=>`<div class="hrow"><span>${l}</span><span class="hb"><i style="width:${n/max*100}%;background:${col};opacity:${i<2?1:.4+i*.1}"></i></span><span class="hn">${n}</span></div>`).join('')}</div>
   <h2>${t('hard')}</h2>${hard.length?`<div class="panel tight">${hard.map(([h,p])=>`<div class="wrow static"><span class="whz">${esc(h)}</span><span class="grow"><span class="wpy">${esc(ix[h].p)}</span><span class="wv">${esc(ix[h].v)}</span></span><span class="small muted">${t('wrongN',{n:p.w})}</span></div>`).join('')}</div><div class="rowbtns"><button class="btn" data-act="start-hard">${t('hardBtn')}</button></div>`:`<p class="small muted">${t('hardNone')}</p>`}
-  <h2>${t('decksH')}</h2>${decks.map(dk=>{const s=deckStats(dk);return`<button class="deckcard" data-act="open" data-k="${esc(dk.key)}"><div class="dname">${esc(dk.name)}</div><div class="small muted">${t('deckCard',{n:s.n,k:s.known})}${s.due?t('deckDue',{d:s.due}):''}</div><div class="bar"><i style="width:${s.pct}%"></i></div></button>`}).join('')}`;
+  <h2>${t('decksH')}</h2>${groups().map(g=>gHead(g,false)+(g.kind==='book'?`<div class="chips">${g.items.map(({d,n})=>chip(d,n,'open')).join('')}</div>`:g.items.map(({d:dk,isNew})=>{const s=deckStats(dk);return`<button class="deckcard" data-act="open" data-k="${esc(dk.key)}"><div class="dname">${esc(dk.name)}${isNew?` <span class="tag new">${t('newTag')}</span>`:''}</div><div class="small muted">${t('deckCard',{n:s.n,k:s.known})}${s.due?t('deckDue',{d:s.due}):''}</div><div class="bar"><i style="width:${s.pct}%"></i></div></button>`}).join(''))).join('')}`;
 }
 function vDeck(d){
   const s=deckStats(d);
@@ -481,7 +592,7 @@ function prepState(st){
   if(!st.seeded){st.seeded=true;if(!Object.keys(st.decks).length){const k=deckKey(SEED.name);st.decks[k]={key:k,name:SEED.name,src:'seed',words:SEED.words.map(([h,v])=>({h,p:'',v})),updated:Date.now()};st.ui.sel=[k]}}
   if(window.pinyinPro){for(const d of Object.values(st.decks))for(const w of d.words)if(!w.p)w.p=autoPy(w.h)}
 }
-function enterOwner(){mode='owner';tab='learn';deckOpen=null;prepState(S);save();render();if(S.gs.url&&!inClaude())syncAll()}
+function enterOwner(){mode='owner';tab='learn';deckOpen=null;animView=true;prepState(S);save();render();if(S.gs.url&&!inClaude())syncAll()}
 
 /* ---------- bảng chọn ngôn ngữ ---------- */
 function openSheet(html){const s=$('#sheet');s.innerHTML=`<div class="sheetin" role="dialog" aria-modal="true">${html}</div>`;s.hidden=false}
@@ -499,9 +610,11 @@ function startSession(words,title,md=S.set.mode){
   clearInterval(timerI);clearQ();
   sess={mode:md,title,words,map:Object.fromEntries(words.map(w=>[w.h,w])),queue:words.map(w=>w.h),failed:{},done:new Set(),total:words.length,hist:[],t0:Date.now(),summary:false,lost:false,q:null,mist:{}};
   if(md==='match'){const hs=words.map(w=>w.h);sess.mm={QL:shuffle(hs),QR:shuffle(hs),VL:Array(SLOTS).fill(null),VR:Array(SLOTS).fill(null),sel:null,matched:0,fresh:new Set(),deadline:Date.now()+MATCH_SEC};mmFill(sess.mm)}
-  closeSheet();$('#session').hidden=false;document.body.classList.add('lock');renderSession();
+  closeSheet();clearTimeout(endT);const el=$('#session');el.classList.remove('out','in');el.hidden=false;void el.offsetWidth;el.classList.add('in');document.body.classList.add('lock');renderSession();
 }
-function endSession(){clearInterval(timerI);clearQ();const had=!!sess;sess=null;$('#session').hidden=true;$('#session').innerHTML='';document.body.classList.remove('lock');render()}
+let endT;
+function endSession(){clearInterval(timerI);clearQ();sess=null;document.body.classList.remove('lock');animView=true;render();
+  const el=$('#session');el.classList.remove('in');el.classList.add('out');clearTimeout(endT);endT=setTimeout(()=>{if(sess)return;el.hidden=true;el.innerHTML='';el.classList.remove('out')},220)}
 function finish(){sess.summary=true;sess.tEnd=Date.now();clearInterval(timerI);clearQ()}
 function renderSession(){
   const s=sess;if(!s)return;
@@ -515,8 +628,8 @@ function renderSession(){
 }
 /* thẻ lật: mặt trước chữ Hán, mặt sau chữ Hán + pinyin + nghĩa */
 function vCard(){
-  const s=sess;const w=s.map[s.queue[0]];const cls=[...w.h].length>3?'hz long':'hz';
-  return`<div class="stage">${s.queue.length>2?'<div class="peek p2"></div>':''}${s.queue.length>1?'<div class="peek"></div>':''}<div class="card" id="card" tabindex="0">
+  const s=sess;const w=s.map[s.queue[0]];const cls=[...w.h].length>3?'hz long':'hz';const enter=s.lastCard!==w.h;s.lastCard=w.h;
+  return`<div class="stage">${s.queue.length>2?'<div class="peek p2"></div>':''}${s.queue.length>1?'<div class="peek"></div>':''}<div class="card${enter?' enter':''}" id="card" tabindex="0">
     <span class="stamp ok">${t('ok')}</span><span class="stamp no">${t('no')}</span>
     <div class="face"><div class="ctop"><div class="${cls}">${esc(w.h)}</div></div>
     <div class="crev">${w.p?`<div class="py">${esc(w.p)}</div>`:''}<div class="mean">${esc(w.v)}</div>${w.n?`<div class="note"><b>${t('note')}</b>${esc(w.n)}</div>`:''}</div></div>
@@ -526,27 +639,29 @@ function vCard(){
 function bindCard(){
   const card=$('#card');if(!card)return;
   const ok=card.querySelector('.stamp.ok'),no=card.querySelector('.stamp.no');
-  let sx=0,dx=0,drag=false,t0=0,pid=null;
-  const reset=()=>{card.style.transition='transform .25s';card.style.transform='';ok.style.opacity=0;no.style.opacity=0};
-  card.addEventListener('pointerdown',e=>{if(e.target.closest('.spk')||flinging)return;drag=true;pid=e.pointerId;sx=e.clientX;dx=0;t0=Date.now();try{card.setPointerCapture(pid)}catch(_){}card.style.transition='none'});
-  card.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==pid)return;dx=e.clientX-sx;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const r=Math.min(Math.abs(dx)/90,1);ok.style.opacity=dx>0?r:0;no.style.opacity=dx<0?r:0});
-  card.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==pid)return;drag=false;const a=Math.abs(dx);if(a>90)fling(dx>0);else{reset();if(a<8&&Date.now()-t0<450)flip()}});
+  let sx=0,dx=0,drag=false,t0=0,pid=null,raf=0;
+  card.addEventListener('animationend',()=>card.classList.remove('enter'),{once:true});
+  const paint=()=>{raf=0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const r=Math.min(Math.abs(dx)/90,1);ok.style.opacity=dx>0?r:0;no.style.opacity=dx<0?r:0};
+  const reset=()=>{card.style.transition='transform .45s var(--spring)';card.style.transform='';ok.style.opacity=0;no.style.opacity=0};
+  card.addEventListener('pointerdown',e=>{if(e.target.closest('.spk')||flinging)return;card.classList.remove('enter');drag=true;pid=e.pointerId;sx=e.clientX;dx=0;t0=Date.now();try{card.setPointerCapture(pid)}catch(_){}card.style.transition='none'});
+  card.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==pid)return;dx=e.clientX-sx;if(!raf)raf=requestAnimationFrame(paint)});
+  card.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==pid)return;drag=false;if(raf){cancelAnimationFrame(raf);raf=0}const a=Math.abs(dx);if(a>90)fling(dx>0);else{reset();if(a<8&&Date.now()-t0<450)flip()}});
   card.addEventListener('pointercancel',()=>{drag=false;reset()});
 }
 function flip(){const c=$('#card');if(c)c.classList.toggle('shown')}
 function fling(right){
   const c=$('#card');if(!c||flinging)return;flinging=true;vibe(12);
-  c.style.transition='transform .28s ease-in';const w=Math.max(window.innerWidth,400);
-  c.style.transform=`translateX(${right?w:-w}px) rotate(${right?22:-22}deg)`;
+  c.classList.remove('enter');c.style.transition='transform .32s cubic-bezier(.4,0,.8,.4),opacity .32s ease-in';const w=Math.max(window.innerWidth,400);
+  c.style.transform=`translateX(${right?w*1.1:-w*1.1}px) translateY(-10px) rotate(${right?24:-24}deg)`;c.style.opacity='0';
   const st=c.querySelector(right?'.stamp.ok':'.stamp.no');if(st)st.style.opacity=1;
-  setTimeout(()=>{flinging=false;answer(right)},250);
+  setTimeout(()=>{flinging=false;answer(right)},230);
 }
 function answer(ok){
   const s=sess;if(!s)return;const h=s.queue[0];if(!h)return;clearQ();
   s.hist.push({h,prev:S.prog[h]?{...S.prog[h]}:null,queue:[...s.queue],done:[...s.done],failed:{...s.failed}});if(s.hist.length>40)s.hist.shift();
   if(ok){grade(h,true,!s.failed[h]);s.done.add(h);s.queue.shift()}
   else{s.failed[h]=(s.failed[h]||0)+1;grade(h,false);s.queue.shift();s.queue.splice(Math.min(s.queue.length,3+Math.floor(Math.random()*3)),0,h)}
-  s.q=null;if(!s.queue.length)finish();renderSession();
+  s.q=null;s.lastCard=null;if(!s.queue.length)finish();renderSession();
 }
 function undo(){const s=sess;const x=s&&s.hist.pop();if(!x)return;if(x.prev)S.prog[x.h]=x.prev;else delete S.prog[x.h];s.queue=x.queue;s.done=new Set(x.done);s.failed=x.failed;s.summary=false;s.q=null;save();renderSession()}
 /* trắc nghiệm: đảo chiều ngẫu nhiên, 10 giây, đáp án nhiễu lấy từ mọi bộ */
@@ -559,20 +674,21 @@ function buildQuiz(w){
   return{h:w.h,kind,opts:shuffle(opts),picked:null,timeout:false,deadline:0};
 }
 function vQuiz(){
-  const s=sess;const w=s.map[s.queue[0]];if(!s.q||s.q.h!==w.h)s.q=buildQuiz(w);const q=s.q;const hv=q.kind==='hv';
+  const s=sess;const w=s.map[s.queue[0]];if(!s.q||s.q.h!==w.h)s.q=buildQuiz(w);const q=s.q;const hv=q.kind==='hv';const first=!q.drawn;q.drawn=true;
   const reveal=q.picked!==null||q.timeout;const wrong=q.timeout||(q.picked!==null&&q.opts[q.picked].h!==w.h);
   const prompt=hv?`<div class="${[...w.h].length>3?'hz long':'hz'}">${esc(w.h)}</div>`:`<div class="mean">${esc(w.v)}</div>`;
-  const opt=(x,i)=>{let c='opt'+(hv?'':' hzopt');if(reveal){if(x.h===w.h)c+=' right';else if(i===q.picked)c+=' wrong'}return`<button class="${c}" data-act="pick" data-i="${i}" ${reveal?'disabled':''}>${esc(hv?x.v:x.h)}</button>`};
-  return`<div class="qcard">${prompt}${hv?`<button class="icon spk" data-act="say" data-t="${esc(w.h)}" aria-label="play">${ICON.spk}</button>`:''}</div>
+  const opt=(x,i)=>{let c='opt'+(hv?'':' hzopt');if(reveal){if(x.h===w.h)c+=' right';else if(i===q.picked)c+=' wrong'}return`<button class="${c}" data-act="pick" data-i="${i}" ${reveal?'disabled':''} ${first?`style="animation-delay:${80+i*50}ms"`:''}>${esc(hv?x.v:x.h)}</button>`};
+  return`<div class="${first?'qin':''}"><div class="qcard">${prompt}${hv?`<button class="icon spk" data-act="say" data-t="${esc(w.h)}" aria-label="play">${ICON.spk}</button>`:''}</div>
   ${reveal?'':'<div class="qtimer"><i id="qbar"></i></div>'}
   <div>${q.opts.map(opt).join('')}</div>
-  ${wrong?`<div class="fb"><div class="small muted">${q.timeout?t('timeUp10'):t('notQuite')} ${t('answer')}</div><div><span class="fbhz">${esc(w.h)}</span><span class="fbpy">${esc(w.p)}</span></div><div>${esc(w.v)}</div><button class="btn primary block" data-act="qnext">${t('next')}</button></div>`:''}`;
+  ${wrong?`<div class="fb"><div class="small muted">${q.timeout?t('timeUp10'):t('notQuite')} ${t('answer')}</div><div><span class="fbhz">${esc(w.h)}</span><span class="fbpy">${esc(w.p)}</span></div><div>${esc(w.v)}</div><button class="btn primary block" data-act="qnext">${t('next')}</button></div>`:''}</div>`;
 }
 function startQTimer(){
   const q=sess.q;if(!q)return;clearInterval(qTick);
   if(q.picked!==null||q.timeout)return;
   if(!q.deadline)q.deadline=Date.now()+QTIME;
-  const tick=()=>{if(!sess||sess.q!==q){clearInterval(qTick);return}const left=q.deadline-Date.now();const bar=$('#qbar');if(bar)bar.style.width=Math.max(0,left/QTIME*100)+'%';
+  const bar=$('#qbar');if(bar){const left=Math.max(0,q.deadline-Date.now());bar.style.transition='none';bar.style.width=left/QTIME*100+'%';void bar.offsetWidth;bar.style.transition=`width ${left}ms linear`;bar.style.width='0%'}
+  const tick=()=>{if(!sess||sess.q!==q){clearInterval(qTick);return}const left=q.deadline-Date.now();
     if(left<=0){clearInterval(qTick);q.timeout=true;vibe([20,40,20]);renderSession();qAuto=setTimeout(()=>{if(sess&&sess.q===q)answer(false)},REVEAL_MS)}};
   tick();qTick=setInterval(tick,100);
 }
@@ -642,17 +758,20 @@ document.addEventListener('click',e=>{
   const act=a.dataset.act,k=a.dataset.k,v=a.dataset.v;
   switch(act){
     case'lang':openLang();break;
-    case'set-lang':lang=v;try{localStorage.setItem(LKEY,v)}catch(_){}closeSheet();render();if(sess)renderSession();break;
-    case'tab':tab=v;deckOpen=null;closeSheet();render();scrollTo(0,0);break;
+    case'set-lang':lang=v;try{localStorage.setItem(LKEY,v)}catch(_){}closeSheet();animView=true;render();if(sess)renderSession();break;
+    case'tab':if(tab===v&&!deckOpen)break;tab=v;deckOpen=null;closeSheet();animView=true;render();scrollTo(0,0);break;
     case'mode':S.set.mode=v;save();render();break;
-    case'rand':{const keys=Object.keys(S.decks);if(!keys.length)break;const n=keys.length<=2?keys.length:2+Math.floor(Math.random()*Math.min(2,keys.length-2));S.ui.sel=shuffle(keys).slice(0,n);save();render();toast(t('randToast',{n}));break}
-    case'selall':{const keys=Object.keys(S.decks);S.ui.sel=S.ui.sel.length===keys.length?[]:keys;save();render();break}
+    case'rand':{const keys=Object.keys(S.decks);if(!keys.length)break;const n=keys.length<=2?keys.length:2+Math.floor(Math.random()*Math.min(2,keys.length-2));S.ui.sel=shuffle(keys).slice(0,n);save();updSel();toast(t('randToast',{n}));break}
+    case'selc':S.ui.sel=S.ui.sel.includes(k)?S.ui.sel.filter(x=>x!==k):[...S.ui.sel,k];vibe(6);save();updSel();break;
+    case'selg':{const g=groups().find(x=>x.id===a.dataset.g);if(!g)break;const ks=g.items.map(x=>x.d.key);const all=ks.every(x=>S.ui.sel.includes(x));S.ui.sel=all?S.ui.sel.filter(x=>!ks.includes(x)):[...new Set([...S.ui.sel,...ks])];save();updSel();break}
+    case'more':supOpen=!supOpen;supAnim=supOpen;render();break;
+    case'selall':{const keys=Object.keys(S.decks);S.ui.sel=S.ui.sel.length===keys.length?[]:keys;save();updSel();break}
     case'start':{const sel=S.ui.sel.filter(x=>S.decks[x]);const names=sel.map(x=>S.decks[x].name);startSession(pickStart(sel),names.length>2?t('tMix',{n:names.length}):names.join(' + '));break}
     case'start-due':startSession(shuffle(dueWords()),t('tReview'));break;
     case'start-hard':{const ix=idx();startSession(Object.entries(S.prog).filter(([h,p])=>ix[h]&&p.w>=2).sort((x,y)=>y[1].w-x[1].w).slice(0,12).map(([h])=>ix[h]),t('tHard'),'quiz');break}
     case'study-deck':startSession(pickSession(S.decks[k].words,0),S.decks[k].name);break;
-    case'open':deckOpen=k;render();scrollTo(0,0);break;
-    case'close-deck':deckOpen=null;render();break;
+    case'open':deckOpen=k;animView=true;render();scrollTo(0,0);break;
+    case'close-deck':deckOpen=null;animView=true;render();break;
     case'sync':syncAll();break;
     case'close-sheet':closeSheet();break;
     case'say':e.stopPropagation();say(a.dataset.t);break;
@@ -671,7 +790,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
-  if(a.dataset.act==='sel'){const k=a.dataset.k;S.ui.sel=a.checked?[...new Set([...S.ui.sel,k])]:S.ui.sel.filter(x=>x!==k);save();render()}
+  if(a.dataset.act==='sel'){const k=a.dataset.k;S.ui.sel=a.checked?[...new Set([...S.ui.sel,k])]:S.ui.sel.filter(x=>x!==k);save();updSel()}
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('#sheet').hidden){closeSheet();return}
